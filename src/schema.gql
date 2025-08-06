@@ -1,0 +1,80 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AuthResponse {
+  token: String!
+  user: UserObject!
+}
+
+input CreatePlaylistInput {
+  description: String
+  duration: Float
+  fileAssets: [String!]
+  isActive: Boolean
+  name: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type Mutation {
+  createPlaylist(createPlaylistInput: CreatePlaylistInput!): PlaylistObject!
+  login(loginInput: LoginInput!): AuthResponse!
+  register(registerInput: RegisterInput!): AuthResponse!
+  removePlaylist(id: String!): Boolean!
+  updatePlaylist(updatePlaylistInput: UpdatePlaylistInput!): PlaylistObject!
+}
+
+type PlaylistObject {
+  createdAt: DateTime!
+  createdBy: ID
+  description: String
+  duration: Float!
+  fileAssets: [String!]!
+  id: ID!
+  isActive: Boolean!
+  name: String!
+  updatedAt: DateTime!
+  updatedBy: ID
+}
+
+type Query {
+  getPlaylist(id: String!): PlaylistObject!
+  getPlaylists: [PlaylistObject!]!
+}
+
+input RegisterInput {
+  email: String!
+  firstName: String!
+  lastName: String!
+  password: String!
+}
+
+input UpdatePlaylistInput {
+  description: String
+  duration: Float
+  fileAssets: [String!]
+  id: ID!
+  isActive: Boolean
+  name: String
+}
+
+type UserObject {
+  createdAt: DateTime!
+  email: String!
+  firstName: String!
+  id: ID!
+  isActive: Boolean!
+  lastLogin: DateTime
+  lastName: String!
+  role: String!
+  updatedAt: DateTime!
+}
