@@ -67,6 +67,10 @@ input UpdatePlaylistInput {
   name: String
 }
 
+type UserEmail {
+  address: String
+}
+
 type UserObject {
   createdAt: DateTime!
   email: String!
@@ -77,4 +81,18 @@ type UserObject {
   lastName: String!
   role: String!
   updatedAt: DateTime!
+}
+
+type UserProfile {
+  adress1: String
+  adress2: String
+  city: String
+  country: String
+  firstName: String
+  language: String
+  lastName: String
+  phoneNumber: String
+  state: String
+  title: String
+  zipcode: String
 }

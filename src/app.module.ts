@@ -11,6 +11,7 @@ import { PlaylistModule } from './app/playlist/playlist.module';
 import { ScheduleModule } from './app/schedule/schedule.module';
 import { SettingsModule } from './app/settings/settings.module';
 import { LoggerModule } from './app/logger/logger.module';
+import { UserModule } from './user/user.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { LoggerModule } from './app/logger/logger.module';
     ScheduleModule,
     SettingsModule,
     LoggerModule,
+    UserModule,
   ],
   controllers: [AppController],
   providers: [AppService],
